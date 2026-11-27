@@ -1,0 +1,9 @@
+# keep the image build context clean — dist/ stays (runtime
+# Containerfile COPYs dist/*.whl), caches and VCS noise go.
+.git
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+.DS_Store

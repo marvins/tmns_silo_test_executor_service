@@ -1,0 +1,15 @@
+# Runtime image: installs the wheel produced by Containerfile.build.
+# Build context expects dist/*.whl to exist (run ./build.sh, which
+# sequences the steps).
+
+FROM registry.access.redhat.com/ubi10/ubi
+
+RUN dnf install -y python3.12 python3.12-pip && dnf clean all
+
+ARG APP_VERSION
+COPY dist/*-${APP_VERSION}-py3-none-any.whl /tmp/
+RUN python3.12 -m pip install --no-cache-dir /tmp/*.whl && rm -f /tmp/*.whl
+
+STOPSIGNAL SIGTERM
+CMD []
+ENTRYPOINT ["python3.12", "-m", "sil_test_executor_service"]

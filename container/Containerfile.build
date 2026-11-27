@@ -1,0 +1,19 @@
+# Builder image: produces the wheel and carries twine for pushing it to
+# the artifact repository. One image serves build + upload steps.
+#
+#   wheel:  podman run --rm -v "$PWD/dist:/out" <img>
+#   push:   podman run --rm -v "$PWD/dist:/dist" --entrypoint twine <img> \
+#             upload --repository-url <pypi-url> -u <user> -p <pass> /dist/*
+
+FROM registry.access.redhat.com/ubi10/ubi
+
+RUN dnf install -y python3.12 python3.12-pip && dnf clean all
+
+RUN python3.12 -m pip install --no-cache-dir build twine
+
+WORKDIR /app
+COPY pyproject.toml README.md ./
+COPY src ./src
+COPY scripts/hatch_build.py ./scripts/hatch_build.py
+
+ENTRYPOINT ["python3.12", "-m", "build", "--wheel", "--outdir", "/out"]

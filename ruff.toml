@@ -1,0 +1,27 @@
+#  Ruff configuration — sil-test-executor-service (Python 3.12 baseline).
+#
+#  Lint-only in practice: `ruff format` normalizes to f(x), which
+#  conflicts with the project convention f( x ); there is no ruff option
+#  to preserve spaced parens. Use `ruff check` in CI; format sparingly.
+
+target-version = "py312"
+line-length = 100
+src = ["src"]
+
+[lint]
+select = [
+  "E",    # pycodestyle errors
+  "W",    # pycodestyle warnings
+  "F",    # pyflakes
+  "I",    # isort
+  "UP",   # pyupgrade — enforces modern typing (list[int], X | None, PEP 695)
+  "B",    # flake8-bugbear
+  "C4",   # comprehensions
+  "SIM",  # simplify
+  "RUF",  # ruff-specific rules
+]
+
+[lint.isort]
+# project convention: stdlib, third-party, then project modules
+section-order = ["standard-library", "third-party", "first-party"]
+known-first-party = ["sil_test_executor_service"]
