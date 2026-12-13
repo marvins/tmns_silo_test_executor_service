@@ -58,6 +58,10 @@ CONTAINER_TOOL="${CONTAINER_TOOL:-podman}"
 REGISTRY="${REGISTRY:-rpi5:8082}"
 NEXUS_PYPI_URL="${NEXUS_PYPI_URL:-http://rpi5:8081/repository/pypi-internal/}"
 
+# pip extra index (non-secret) so runtime images can resolve internal
+# wheels such as tmns-silo-types from the hosted Nexus PyPI repository.
+NEXUS_PYPI_SIMPLE_URL="${NEXUS_PYPI_SIMPLE_URL:-${NEXUS_PYPI_URL%/}/simple}"
+
 # Credentials for twine upload + registry login. Empty means "fall back to
 # ~/.netrc" for twine and "skip login" for the registry push.
 NEXUS_USER="${NEXUS_USER:-}"
@@ -195,6 +199,7 @@ step_image() {
     log "3/5 building runtime image $APP_IMAGE:$VERSION"
     "$CONTAINER_TOOL" build -f "$APP_DIR/container/Containerfile.runtime" \
         --build-arg "APP_VERSION=${VERSION}" \
+        --build-arg "NEXUS_PYPI_SIMPLE_URL=${NEXUS_PYPI_SIMPLE_URL}" \
         -t "$APP_IMAGE:$VERSION" -t "$APP_IMAGE:latest" "$APP_DIR"
 }
 

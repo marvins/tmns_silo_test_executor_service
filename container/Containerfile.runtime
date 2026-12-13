@@ -7,8 +7,11 @@ FROM registry.access.redhat.com/ubi10/ubi
 RUN dnf install -y python3.12 python3.12-pip && dnf clean all
 
 ARG APP_VERSION
+ARG NEXUS_PYPI_SIMPLE_URL=""
 COPY dist/*-${APP_VERSION}-py3-none-any.whl /tmp/
-RUN python3.12 -m pip install --no-cache-dir /tmp/*.whl && rm -f /tmp/*.whl
+RUN python3.12 -m pip install --no-cache-dir \
+        ${NEXUS_PYPI_SIMPLE_URL:+--extra-index-url "$NEXUS_PYPI_SIMPLE_URL"} \
+        /tmp/*.whl && rm -f /tmp/*.whl
 
 STOPSIGNAL SIGTERM
 CMD []
