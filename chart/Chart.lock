@@ -1,0 +1,6 @@
+dependencies:
+- name: silo-app
+  repository: file://../../../infra/charts/silo-app
+  version: 0.1.0
+digest: sha256:597cccd3c4696adb7e3aa364c0148eb326eccb4cd180c02fe24a8b48b431024c
+generated: "2026-12-15T21:34:44.093037-07:00"

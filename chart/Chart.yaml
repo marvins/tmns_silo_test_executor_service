@@ -1,0 +1,10 @@
+apiVersion: v2
+name: sil-test-executor-service
+description: Terminus-SILO sil-test-executor-service application chart
+type: application
+version: 0.2.1
+appVersion: "0.2.1"
+dependencies:
+  - name: silo-app
+    version: "0.1.0"
+    repository: "file://../../../infra/charts/silo-app"

@@ -12,3 +12,10 @@ output/
 
 # secrets
 .env
+
+# vendored helm dependencies (Chart.lock stays tracked)
+chart/charts/
+
+# packaged artifacts
+*.tgz
+*.whl

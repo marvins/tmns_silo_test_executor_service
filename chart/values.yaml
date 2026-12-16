@@ -1,0 +1,8 @@
+# Placement + image overrides supplied by the silo-system-payload umbrella.
+# Standalone installs should set namespace/hostRole and global.image.registry.
+namespace: ""
+hostRole: ""
+# imageTag: "x.y.z"      # defaults to this chart's appVersion
+# replicaCount: 1
+# args: []
+# env: []

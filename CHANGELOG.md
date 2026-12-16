@@ -4,6 +4,19 @@ All notable changes to `sil-test-executor-service` are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions are pre-release (`0.x`) and not yet semver-committed.
 
+## [0.2.1] — 2026-12-15
+
+### Added
+
+- Per-application Helm chart under `chart/` (depends on the `silo-app`
+  library chart; image tag defaults to `appVersion`) so the
+  `silo-system-payload` umbrella can pin this app by version.
+
+### Fixed
+
+- Runtime image build passes `--trusted-host` for the HTTP Nexus index so
+  `pip install` resolves internal dependencies instead of ignoring the host.
+
 ## [0.2.0] — 2026-12-15
 
 ### Added

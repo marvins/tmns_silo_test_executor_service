@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sil-test-executor-service"
-version = "0.2.0"
+version = "0.2.1"
 description = "Terminus-SILO Test Executor Service — runs subsystem commands and test-event scripts"
 readme = "README.md"
 requires-python = ">=3.12"

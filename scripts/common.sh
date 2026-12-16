@@ -60,6 +60,8 @@ NEXUS_PYPI_URL="${NEXUS_PYPI_URL:-http://rpi5:8081/repository/pypi-internal/}"
 # pip extra index (non-secret) so runtime images can resolve internal
 # wheels such as tmns-silo-types from the hosted Nexus PyPI repository.
 NEXUS_PYPI_SIMPLE_URL="${NEXUS_PYPI_SIMPLE_URL:-${NEXUS_PYPI_URL%/}/simple}"
+NEXUS_PYPI_TRUSTED_HOST="${NEXUS_PYPI_SIMPLE_URL#*://}"
+NEXUS_PYPI_TRUSTED_HOST="${NEXUS_PYPI_TRUSTED_HOST%%[:/]*}"
 
 # Credentials for twine upload + registry login. Empty means "fall back to
 # ~/.netrc" for twine and "skip login" for the registry push.
@@ -183,6 +185,7 @@ step_image() {
     "$CONTAINER_TOOL" build -f "$APP_DIR/container/Containerfile.runtime" \
         --build-arg "APP_VERSION=${VERSION}" \
         --build-arg "NEXUS_PYPI_SIMPLE_URL=${NEXUS_PYPI_SIMPLE_URL}" \
+        --build-arg "NEXUS_PYPI_TRUSTED_HOST=${NEXUS_PYPI_TRUSTED_HOST}" \
         -t "$APP_IMAGE:$VERSION" -t "$APP_IMAGE:latest" "$APP_DIR"
 }
 
