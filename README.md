@@ -10,8 +10,10 @@ the architecture matures.
 ## Build chain
 
 ```bash
-./scripts/build.sh                # wheel → push → image → smoke test → image push
-./scripts/build.sh --skip-push    # local only: build + smoke test, no uploads
+./scripts/build.sh               # wheel
+./scripts/container_build.sh     # runtime image + smoke test
+./scripts/publish.sh             # wheel → Nexus PyPI
+./scripts/container_publish.sh   # image → registry
 ```
 
 Requires podman or docker. Credentials resolve from env vars

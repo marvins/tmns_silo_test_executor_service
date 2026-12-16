@@ -9,7 +9,7 @@
 ############################# INTELLECTUAL PROPERTY RIGHTS #############################
 #
 #    File:    hatch_build.py
-#    Author:  Devin
+#    Author:  Marvin Smith
 #    Date:    11/26/2026
 #
 #    Purpose:  Inject Git and build-time metadata into built wheels
@@ -29,7 +29,7 @@ from typing import Any
 from hatchling.builders.hooks.plugin.interface import BuildHookInterface
 
 
-class CustomBuildHook( BuildHookInterface ):
+class Custom_Build_Hook( BuildHookInterface ):
     """Generate ``_build_info.py`` and include it in the wheel package."""
 
     def initialize( self, version: str, build_data: dict[str, Any] ) -> None:

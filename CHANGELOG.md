@@ -4,6 +4,21 @@ All notable changes to `sil-test-executor-service` are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions are pre-release (`0.x`) and not yet semver-committed.
 
+## [0.2.0] — 2026-12-15
+
+### Added
+
+- Four-script build chain replacing the monolithic `build.sh`:
+  `scripts/build.sh` (wheel), `scripts/container_build.sh` (runtime image
+  + `--version` smoke test), `scripts/publish.sh` (wheel → Nexus PyPI),
+  `scripts/container_publish.sh` (image → Nexus OCI registry). Shared
+  logic lives in `scripts/common.sh`.
+
+### Changed
+
+- Version bumped to `0.2.0` to track the `tmns-silo-types==0.2.0`
+  dependency (snake-case message rename).
+
 ## [0.1.2] — 2026-11-27
 
 ### Added
